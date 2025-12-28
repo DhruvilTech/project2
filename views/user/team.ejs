@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team - Code Vimarsh</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/stylesheet/style.css">
+    <style>
+        .user-page {
+            min-height: 100vh;
+            padding-top: 100px;
+            padding-bottom: 4rem;
+        }
+        .page-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        .page-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        .page-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary-accent), var(--secondary-accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .team-section {
+            margin-bottom: 4rem;
+        }
+        .section-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .section-title i {
+            color: var(--primary-accent);
+        }
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        .member-card {
+            background: var(--bg-card);
+            border-radius: 20px;
+            border: 2px solid var(--border-color);
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(20px);
+            box-shadow: var(--shadow-soft);
+            cursor: pointer;
+        }
+        .member-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .member-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: var(--primary-accent);
+            transition: width 0.4s ease;
+        }
+        .member-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary-accent);
+            box-shadow: var(--shadow-medium);
+        }
+        .member-card:hover::before {
+            width: 100%;
+            opacity: 0.05;
+        }
+        .member-photo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--border-color);
+            margin: 0 auto 1.5rem;
+            display: block;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 1;
+        }
+        .member-card:hover .member-photo {
+            border-color: var(--primary-accent);
+            transform: scale(1.1);
+        }
+        .member-name {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+        }
+        .member-email {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+        .member-social {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1rem;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 1;
+        }
+        .member-card:hover .member-social {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .social-link {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(249, 115, 22, 0.15);
+            border: 2px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        .social-link:hover {
+            background: var(--primary-accent);
+            border-color: var(--primary-accent);
+            color: white;
+            transform: translateY(-3px) scale(1.1);
+            box-shadow: 0 6px 20px rgba(249, 115, 22, 0.4);
+        }
+        .team-head-badge {
+            display: inline-block;
+            background: rgba(251, 191, 36, 0.2);
+            color: var(--secondary-accent);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            border: 1px solid rgba(251, 191, 36, 0.3);
+            position: relative;
+            z-index: 1;
+        }
+        .empty-state {
+            text-align: center;
+            padding: 3rem 2rem;
+            color: var(--text-secondary);
+            grid-column: 1 / -1;
+        }
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+        @media (max-width: 768px) {
+            .team-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 1.5rem;
+            }
+            .member-card {
+                padding: 1.5rem;
+            }
+            .member-photo {
+                width: 100px;
+                height: 100px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="/" class="logo">
+                <img src="/imager/logo.webp" alt="Code Vimarsh Logo" class="logo-img">
+            </a>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="/" class="nav-link">Home</a></li>
+                <li><a href="/events" class="nav-link">Events</a></li>
+                <li><a href="/resources" class="nav-link">Resources</a></li>
+                <li><a href="/team" class="nav-link">Team</a></li>
+                <li><a href="/profile" class="nav-link">Profile</a></li>
+            </ul>
+            <a href="/logout" class="login-btn">Logout</a>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="user-page">
+        <div class="page-container">
+            <div class="page-header">
+                <h1 class="page-title">Our Team</h1>
+                <p style="color: var(--text-secondary);">Meet the people behind Code Vimarsh</p>
+            </div>
+
+            <!-- Team Heads Section -->
+            <% if (teamHeads && teamHeads.length > 0) { %>
+                <div class="team-section">
+                    <h2 class="section-title">
+                        <i class="fa-solid fa-crown"></i>
+                        Team Heads
+                    </h2>
+                    <div class="team-grid">
+                        <% teamHeads.forEach((member, index) => { %>
+                            <div class="member-card fade-in" style="transition-delay: <%= index * 0.1 %>s;">
+                                <% if (member.photoUrl) { %>
+                                    <img src="<%= member.photoUrl %>" alt="<%= member.username %>" class="member-photo" onerror="this.src='https://via.placeholder.com/120?text=No+Photo'">
+                                <% } else { %>
+                                    <div class="member-photo" style="background: var(--bg-secondary); display: flex; align-items: center; justify-content: center;">
+                                        <i class="fa-solid fa-user" style="font-size: 3rem; color: var(--text-secondary);"></i>
+                                    </div>
+                                <% } %>
+                                <div class="team-head-badge">
+                                    <i class="fa-solid fa-crown"></i> Team Head
+                                </div>
+                                <h3 class="member-name"><%= member.username %></h3>
+                                <p class="member-email"><%= member.email %></p>
+                                <% if (member.description) { %>
+                                    <p class="member-description" style="color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 1rem; line-height: 1.5; position: relative; z-index: 1;"><%= member.description %></p>
+                                <% } %>
+                                <div class="member-social">
+                                    <% if (member.linkedin) { %>
+                                        <a href="<%= member.linkedin %>" target="_blank" class="social-link" title="LinkedIn">
+                                            <i class="fa-brands fa-linkedin"></i>
+                                        </a>
+                                    <% } %>
+                                    <% if (member.github) { %>
+                                        <a href="<%= member.github %>" target="_blank" class="social-link" title="GitHub">
+                                            <i class="fa-brands fa-github"></i>
+                                        </a>
+                                    <% } %>
+                                </div>
+                            </div>
+                        <% }); %>
+                    </div>
+                </div>
+            <% } %>
+
+            <!-- Web Team Section -->
+            <% if (webTeam && webTeam.length > 0) { %>
+                <div class="team-section">
+                    <h2 class="section-title">
+                        <i class="fa-solid fa-code"></i>
+                        Web Team
+                    </h2>
+                    <div class="team-grid">
+                        <% webTeam.forEach((member, index) => { %>
+                            <div class="member-card fade-in" style="transition-delay: <%= index * 0.1 %>s;">
+                                <% if (member.photoUrl) { %>
+                                    <img src="<%= member.photoUrl %>" alt="<%= member.username %>" class="member-photo" onerror="this.src='https://via.placeholder.com/120?text=No+Photo'">
+                                <% } else { %>
+                                    <div class="member-photo" style="background: var(--bg-secondary); display: flex; align-items: center; justify-content: center;">
+                                        <i class="fa-solid fa-user" style="font-size: 3rem; color: var(--text-secondary);"></i>
+                                    </div>
+                                <% } %>
+                                <h3 class="member-name"><%= member.username %></h3>
+                                <p class="member-email"><%= member.email %></p>
+                                <% if (member.description) { %>
+                                    <p class="member-description" style="color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 1rem; line-height: 1.5; position: relative; z-index: 1;"><%= member.description %></p>
+                                <% } %>
+                                <div class="member-social">
+                                    <% if (member.linkedin) { %>
+                                        <a href="<%= member.linkedin %>" target="_blank" class="social-link" title="LinkedIn">
+                                            <i class="fa-brands fa-linkedin"></i>
+                                        </a>
+                                    <% } %>
+                                    <% if (member.github) { %>
+                                        <a href="<%= member.github %>" target="_blank" class="social-link" title="GitHub">
+                                            <i class="fa-brands fa-github"></i>
+                                        </a>
+                                    <% } %>
+                                </div>
+                            </div>
+                        <% }); %>
+                    </div>
+                </div>
+            <% } %>
+
+            <!-- Design Team Section -->
+            <% if (designTeam && designTeam.length > 0) { %>
+                <div class="team-section">
+                    <h2 class="section-title">
+                        <i class="fa-solid fa-palette"></i>
+                        Design Team
+                    </h2>
+                    <div class="team-grid">
+                        <% designTeam.forEach((member, index) => { %>
+                            <div class="member-card fade-in" style="transition-delay: <%= index * 0.1 %>s;">
+                                <% if (member.photoUrl) { %>
+                                    <img src="<%= member.photoUrl %>" alt="<%= member.username %>" class="member-photo" onerror="this.src='https://via.placeholder.com/120?text=No+Photo'">
+                                <% } else { %>
+                                    <div class="member-photo" style="background: var(--bg-secondary); display: flex; align-items: center; justify-content: center;">
+                                        <i class="fa-solid fa-user" style="font-size: 3rem; color: var(--text-secondary);"></i>
+                                    </div>
+                                <% } %>
+                                <h3 class="member-name"><%= member.username %></h3>
+                                <p class="member-email"><%= member.email %></p>
+                                <% if (member.description) { %>
+                                    <p class="member-description" style="color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 1rem; line-height: 1.5; position: relative; z-index: 1;"><%= member.description %></p>
+                                <% } %>
+                                <div class="member-social">
+                                    <% if (member.linkedin) { %>
+                                        <a href="<%= member.linkedin %>" target="_blank" class="social-link" title="LinkedIn">
+                                            <i class="fa-brands fa-linkedin"></i>
+                                        </a>
+                                    <% } %>
+                                    <% if (member.github) { %>
+                                        <a href="<%= member.github %>" target="_blank" class="social-link" title="GitHub">
+                                            <i class="fa-brands fa-github"></i>
+                                        </a>
+                                    <% } %>
+                                </div>
+                            </div>
+                        <% }); %>
+                    </div>
+                </div>
+            <% } %>
+
+            <!-- Management Team Section -->
+            <% if (managementTeam && managementTeam.length > 0) { %>
+                <div class="team-section">
+                    <h2 class="section-title">
+                        <i class="fa-solid fa-users-gear"></i>
+                        Management Team
+                    </h2>
+                    <div class="team-grid">
+                        <% managementTeam.forEach((member, index) => { %>
+                            <div class="member-card fade-in" style="transition-delay: <%= index * 0.1 %>s;">
+                                <% if (member.photoUrl) { %>
+                                    <img src="<%= member.photoUrl %>" alt="<%= member.username %>" class="member-photo" onerror="this.src='https://via.placeholder.com/120?text=No+Photo'">
+                                <% } else { %>
+                                    <div class="member-photo" style="background: var(--bg-secondary); display: flex; align-items: center; justify-content: center;">
+                                        <i class="fa-solid fa-user" style="font-size: 3rem; color: var(--text-secondary);"></i>
+                                    </div>
+                                <% } %>
+                                <h3 class="member-name"><%= member.username %></h3>
+                                <p class="member-email"><%= member.email %></p>
+                                <% if (member.description) { %>
+                                    <p class="member-description" style="color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 1rem; line-height: 1.5; position: relative; z-index: 1;"><%= member.description %></p>
+                                <% } %>
+                                <div class="member-social">
+                                    <% if (member.linkedin) { %>
+                                        <a href="<%= member.linkedin %>" target="_blank" class="social-link" title="LinkedIn">
+                                            <i class="fa-brands fa-linkedin"></i>
+                                        </a>
+                                    <% } %>
+                                    <% if (member.github) { %>
+                                        <a href="<%= member.github %>" target="_blank" class="social-link" title="GitHub">
+                                            <i class="fa-brands fa-github"></i>
+                                        </a>
+                                    <% } %>
+                                </div>
+                            </div>
+                        <% }); %>
+                    </div>
+                </div>
+            <% } %>
+
+            <!-- Empty State -->
+            <% if ((!teamHeads || teamHeads.length === 0) && (!webTeam || webTeam.length === 0) && (!designTeam || designTeam.length === 0) && (!managementTeam || managementTeam.length === 0)) { %>
+                <div class="empty-state">
+                    <i class="fa-solid fa-users"></i>
+                    <h3>No team members yet</h3>
+                    <p>Team information will be available soon</p>
+                </div>
+            <% } %>
+        </div>
+    </div>
+    <footer class="footer" id="contact">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <div class="footer-logos">
+                    <img src="/imager/logo.webp" alt="Code Vimarsh Logo" class="footer-logo">
+                    <img src="/imager/images.png" alt="MSU Logo" class="footer-logo">
+                </div>
+                <div class="footer-title">Code Vimarsh • MSU</div>
+                <p class="footer-text">
+                    A student-driven coding community at MSU where developers learn, build, and create impactful solutions together. We focus on DSA, Web Development, and real-world projects.
+                </p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="/events">Events</a></li>
+                    <li><a href="/team">Team</a></li>
+                    <li><a href="/resources">Resources</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Focus Areas</h4>
+                <ul class="footer-links">
+                    <li><a href="#about">Data Structures & Algorithms</a></li>
+                    <li><a href="#about">Web Development</a></li>
+                    <li><a href="#about">Peer Collaboration</a></li>
+                    <li><a href="#about">Industry Projects</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Connect with Us</h4>
+                <ul class="footer-link">
+                    <li><a href="https://www.instagram.com/code_vimarsh/#" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i></a></li>
+                    <li><a href="https://github.com/code-vimarsh" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i></a></li>
+                    <li><a href="https://www.linkedin.com/company/code-vimarsh/" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin"></i></a></li>
+                    <li><a href="https://chat.whatsapp.com/L7IN0PRX9Q61UQYQfzhEpX" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i></a></li>
+                    <li><a href="https://mail.google.com/mail/?view=cm&fs=1&to=codingclub-cse@msubaroda.ac.in&su=Contact%20Coding%20Club&body=Hello%20Team,%0A%0A" target="_blank" rel="noopener" aria-label="Email"><i class="fa-solid fa-envelope"></i></a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2025 Code Vimarsh. Powered by students of MSU.
+        </div>
+    </footer>
+    <script>
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('navMenu');
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // Intersection Observer for fade-in animation
+        const observerOptions = {
+            threshold: 0.2,
+            rootMargin: '0px 0px -30px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.member-card').forEach(card => {
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>

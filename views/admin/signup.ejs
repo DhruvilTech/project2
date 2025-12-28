@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Sign Up - Code Vimarsh</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/stylesheet/style.css">
+    <style>
+        .file-upload {
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+        .file-upload-input {
+            position: absolute;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+        .file-upload-label {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            border: 2px dashed var(--border-color);
+            border-radius: 12px;
+            background: #111119;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .file-upload-label:hover {
+            border-color: var(--primary-accent);
+            background: rgba(249, 115, 22, 0.05);
+        }
+        .file-upload-label i {
+            font-size: 2rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+        .file-preview {
+            margin-top: 1rem;
+            display: none;
+        }
+        .file-preview img {
+            max-width: 100%;
+            max-height: 200px;
+            border-radius: 8px;
+            border: 2px solid var(--border-color);
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-page">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h1>Admin Sign Up</h1>
+                <p>Create your admin account (requires Team Head approval)</p>
+            </div>
+
+            <% if (error) { %>
+                <div style="background: rgba(239, 68, 68, 0.1); border: 1px solid #ef4444; color: #ef4444; padding: 1rem; border-radius: 12px; margin-bottom: 1.5rem;">
+                    <i class="fa-solid fa-circle-exclamation"></i> <%= error %>
+                </div>
+            <% } %>
+
+            <form class="auth-form" method="POST" action="/admin/signup" enctype="multipart/form-data">
+                <div class="auth-row">
+                    <label class="auth-label" for="username">Username</label>
+                    <input type="text" id="username" name="username" class="auth-input" placeholder="Enter your username" required>
+                </div>
+
+                <div class="auth-row">
+                    <label class="auth-label" for="email">Email</label>
+                    <input type="email" id="email" name="email" class="auth-input" placeholder="admin@codevimarsh.com" required>
+                </div>
+
+                <div class="auth-row">
+                    <label class="auth-label" for="password">Password</label>
+                    <input type="password" id="password" name="password" class="auth-input" placeholder="Enter your password" required>
+                </div>
+                <div class="auth-row">
+                    <label class="auth-label" for="password">linkedin Link</label>
+                    <input type="text" id="linkedin" name="linkedin" class="auth-input" placeholder="Enter your linkedin" required>
+                </div>
+                <div class="auth-row">
+                    <label class="auth-label" for="password">Github Link</label>
+                    <input type="text" id="Github" name="Github" class="auth-input" placeholder="Enter your Github" required>
+                </div>
+                <div class="auth-row">
+                    <label class="auth-label" for="team">Team *</label>
+                    <select id="team" name="team" class="auth-input" required style="cursor: pointer;">
+                        <option value="">Select Team</option>
+                        <option value="Web">Web</option>
+                        <option value="Design">Design</option>
+                        <option value="Management">Management</option>
+                    </select>
+                </div>
+
+                <div class="auth-row">
+                    <label class="auth-label" for="photo">Profile Photo (Required)</label>
+                    <div class="file-upload">
+                        <input type="file" id="photo" name="photo" class="file-upload-input" accept="image/*" required>
+                        <label for="photo" class="file-upload-label">
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                            <span>Click to upload photo</span>
+                            <span style="font-size: 0.85rem; margin-top: 0.5rem; color: var(--text-muted);">PNG, JPG, WEBP</span>
+                        </label>
+                    </div>
+                    <div class="file-preview" id="photoPreview">
+                        <img id="previewImg" src="" alt="Preview">
+                    </div>
+                </div>
+
+                <div class="auth-submit">
+                    <button type="submit" class="login-btn" style="width: 100%;">
+                        <i class="fa-solid fa-user-plus"></i> Sign Up
+                    </button>
+                </div>
+            </form>
+
+            <div class="auth-switch">
+                Already have an account? <a href="/admin/signin">Sign In</a>
+            </div>
+
+            <div class="auth-switch" style="margin-top: 0.5rem;">
+                <a href="/">← Back to Home</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const photoInput = document.getElementById('photo');
+        const photoPreview = document.getElementById('photoPreview');
+        const previewImg = document.getElementById('previewImg');
+
+        photoInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    previewImg.src = e.target.result;
+                    photoPreview.style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+    </script>
+</body>
+</html>
+

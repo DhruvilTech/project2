@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Resource - Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/stylesheet/style.css">
+    <style>
+        .admin-container {
+            min-height: 100vh;
+            background: var(--bg-primary);
+            padding-top: 80px;
+        }
+        .admin-sidebar {
+            position: fixed;
+            left: 0;
+            top: 80px;
+            width: 280px;
+            height: calc(100vh - 80px);
+            background: var(--bg-secondary);
+            border-right: 2px solid var(--border-color);
+            padding: 2rem 0;
+            overflow-y: auto;
+        }
+        .admin-content {
+            margin-left: 280px;
+            padding: 2rem;
+            max-width: 900px;
+        }
+        .admin-nav {
+            list-style: none;
+            padding: 0;
+        }
+        .admin-nav-item {
+            margin: 0.5rem 0;
+        }
+        .admin-nav-link {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 2rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+        }
+        .admin-nav-link:hover,
+        .admin-nav-link.active {
+            background: rgba(249, 115, 22, 0.1);
+            color: var(--primary-accent);
+            border-left-color: var(--primary-accent);
+        }
+        .admin-nav-link i {
+            font-size: 1.2rem;
+            width: 24px;
+        }
+        .page-header {
+            margin-bottom: 2rem;
+        }
+        .page-header h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, var(--primary-accent), var(--secondary-accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+        .form-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            border: 2px solid var(--border-color);
+            padding: 2.5rem;
+        }
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        .form-label {
+            display: block;
+            color: var(--text-primary);
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+        .form-input,
+        .form-select,
+        .form-textarea {
+            width: 100%;
+            background: #111119;
+            border-radius: 12px;
+            border: 1px solid rgba(148, 163, 184, 0.4);
+            padding: 0.75rem 1rem;
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+            font-family: 'DM Sans', sans-serif;
+        }
+        .form-textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus {
+            border-color: var(--primary-accent);
+            box-shadow: 0 0 0 1px rgba(249, 115, 22, 0.4);
+        }
+        .form-input::placeholder,
+        .form-textarea::placeholder {
+            color: #6b7280;
+        }
+        .file-upload {
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+        .file-upload-input {
+            position: absolute;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+        .file-upload-label {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            border: 2px dashed var(--border-color);
+            border-radius: 12px;
+            background: var(--bg-secondary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .file-upload-label:hover {
+            border-color: var(--primary-accent);
+            background: rgba(249, 115, 22, 0.05);
+        }
+        .file-upload-label i {
+            font-size: 2.5rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+        .file-upload-label span {
+            color: var(--text-secondary);
+        }
+        .file-preview {
+            margin-top: 1rem;
+            display: none;
+        }
+        .file-preview img {
+            max-width: 100%;
+            max-height: 300px;
+            border-radius: 8px;
+            border: 2px solid var(--border-color);
+        }
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        .btn {
+            padding: 0.75rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+            border: none;
+            font-size: 0.95rem;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-accent), var(--secondary-accent));
+            color: white;
+            box-shadow: 0 4px 15px rgba(249, 115, 22, 0.4);
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(251, 191, 36, 0.5);
+        }
+        .btn-secondary {
+            background: var(--bg-secondary);
+            color: var(--text-secondary);
+            border: 2px solid var(--border-color);
+        }
+        .btn-secondary:hover {
+            border-color: var(--primary-accent);
+            color: var(--primary-accent);
+        }
+        @media (max-width: 768px) {
+            .admin-sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+                top: 0;
+            }
+            .admin-content {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="/admin" class="logo">
+                <img src="/imager/logo.webp" alt="Code Vimarsh Logo" class="logo-img">
+            </a>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="/admin" class="nav-link">Dashboard</a></li>
+            </ul>
+            <a href="/admin/logout" class="login-btn">Logout</a>
+        </div>
+    </nav>
+
+    <div class="admin-container">
+        <div class="admin-sidebar">
+            <ul class="admin-nav">
+                <li class="admin-nav-item">
+                    <a href="/admin/dashboard" class="admin-nav-link">
+                        <i class="fa-solid fa-chart-line"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="admin-nav-item">
+                    <a href="/admin/events" class="admin-nav-link">
+                        <i class="fa-solid fa-calendar"></i>
+                        <span>Events</span>
+                    </a>
+                </li>
+                <li class="admin-nav-item">
+                    <a href="/admin/resources" class="admin-nav-link active">
+                        <i class="fa-solid fa-book"></i>
+                        <span>Resources</span>
+                    </a>
+                </li>
+                <li class="admin-nav-item">
+                    <a href="/admin/users" class="admin-nav-link">
+                        <i class="fa-solid fa-users"></i>
+                        <span>Manage Admins</span>
+                    </a>
+                </li>
+                <% if (typeof isTeamHead !== 'undefined' && isTeamHead) { %>
+                    <li class="admin-nav-item">
+                        <a href="/admin/add-team-member" class="admin-nav-link">
+                            <i class="fa-solid fa-user-plus"></i>
+                            <span>Add Team Member</span>
+                        </a>
+                    </li>
+                <% } %>
+                <li class="admin-nav-item">
+                    <a href="/admin/user-management" class="admin-nav-link">
+                        <i class="fa-solid fa-user-group"></i>
+                        <span>User Management</span>
+                    </a>
+                </li>
+                <li class="admin-nav-item">
+                    <a href="/admin/view-site" class="admin-nav-link" target="_blank">
+                        <i class="fa-solid fa-external-link"></i>
+                        <span>View Site</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <div class="admin-content">
+            <div class="page-header">
+                <h1><%= resource ? 'Edit Resource' : 'Create Resource' %></h1>
+                <p style="color: var(--text-secondary);"><%= resource ? 'Update resource details' : 'Add a new resource' %></p>
+            </div>
+
+            <div class="form-card">
+                <% if (error) { %>
+                    <div style="background: rgba(239, 68, 68, 0.1); border: 1px solid #ef4444; color: #ef4444; padding: 1rem; border-radius: 12px; margin-bottom: 1.5rem;">
+                        <i class="fa-solid fa-circle-exclamation"></i> <%= error %>
+                    </div>
+                <% } %>
+                <form id="resourceForm" method="POST" action="<%= resource ? `/admin/resources/${resource._id}/edit` : '/admin/resources' %>" enctype="multipart/form-data">
+                    <div class="form-group">
+                        <label class="form-label" for="title">Resource Title *</label>
+                        <input type="text" id="title" name="title" class="form-input" placeholder="Enter resource title" value="<%= resource ? resource.title : '' %>" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="description">Description *</label>
+                        <textarea id="description" name="description" class="form-textarea" placeholder="Enter resource description" required><%= resource ? resource.description : '' %></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="image">Resource Image <%= resource ? '(Leave empty to keep current)' : '*' %></label>
+                        <% if (resource && resource.imageUrl) { %>
+                            <div style="margin-bottom: 1rem;">
+                                <img src="<%= resource.imageUrl %>" alt="Current image" style="max-width: 200px; border-radius: 8px; border: 2px solid var(--border-color);">
+                            </div>
+                        <% } %>
+                        <div class="file-upload">
+                            <input type="file" id="image" name="image" class="file-upload-input" accept="image/*" <%= resource ? '' : 'required' %>>
+                            <label for="image" class="file-upload-label">
+                                <i class="fa-solid fa-cloud-arrow-up"></i>
+                                <span>Click to upload or drag and drop</span>
+                                <span style="font-size: 0.85rem; margin-top: 0.5rem; color: var(--text-muted);">PNG, JPG, WEBP up to 10MB</span>
+                            </label>
+                        </div>
+                        <div class="file-preview" id="imagePreview">
+                            <img id="previewImg" src="" alt="Preview">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="link">Resource Link *</label>
+                        <input type="url" id="link" name="link" class="form-input" placeholder="https://..." value="<%= resource ? resource.link : '' %>" required>
+                    </div>
+
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fa-solid fa-<%= resource ? 'save' : 'check' %>"></i>
+                            <%= resource ? 'Update Resource' : 'Create Resource' %>
+                        </button>
+                        <a href="/admin/resources" class="btn btn-secondary">
+                            <i class="fa-solid fa-times"></i>
+                            Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Image preview
+        const imageInput = document.getElementById('image');
+        const imagePreview = document.getElementById('imagePreview');
+        const previewImg = document.getElementById('previewImg');
+
+        imageInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    previewImg.src = e.target.result;
+                    imagePreview.style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Form submission - form will submit normally to backend
+    </script>
+</body>
+</html>
+

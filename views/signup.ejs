@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up • Code Vimarsh</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Font Awesome (kept for future use) -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    crossorigin="anonymous"
+  />
+
+  <!-- Your main stylesheet -->
+  <link rel="stylesheet" href="/stylesheet/style.css" />
+</head>
+
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="/" class="logo">
+        <img src="/imager/logo.webp" alt="Code Vimarsh Logo" class="logo-img" />
+      </a>
+      <ul class="nav-menu">
+        <li><a href="/" class="nav-link">Home</a></li>
+      </ul>
+      <a href="/signin" class="login-btn">Sign In</a>
+    </div>
+  </nav>
+
+  <br />
+
+  <!-- Signup Page -->
+  <main class="auth-page">
+    <div class="auth-card">
+      <header class="auth-header">
+        <h1>Create Account</h1>
+        <p>
+          Create your Code Vimarsh profile so we can keep you in the loop for
+          events and updates.
+        </p>
+      </header>
+
+      <form id="signupForm" class="auth-form" novalidate>
+        <!-- Username -->
+        <div class="auth-row">
+          <label for="signupPNR" class="auth-label">PNR</label>
+          <input
+            id="signupPNR"
+            type="text"
+            class="auth-input"
+            placeholder="Enter your PNR number"
+            required
+          />
+          <small class="auth-error" id="signupPNRError"></small>
+        </div>
+
+        <div class="auth-row">
+          <label for="signupUsername" class="auth-label">Username</label>
+          <input
+            id="signupUsername"
+            type="text"
+            class="auth-input"
+            placeholder="Your full name"
+            required
+          />
+          <small class="auth-error" id="signupUsernameError"></small>
+        </div>
+
+        <!-- Email -->
+        <div class="auth-row">
+          <label for="signupEmail" class="auth-label">Email</label>
+          <input
+            id="signupEmail"
+            type="email"
+            class="auth-input"
+            placeholder="you@example.com"
+            autocomplete="email"
+            required
+          />
+          <small class="auth-error" id="signupEmailError"></small>
+        </div>
+
+        <!-- Year -->
+        <div class="auth-row">
+          <label for="signupYear" class="auth-label">Year</label>
+          <select id="signupYear" class="auth-input" required>
+            <option value="">Select year</option>
+            <option value="1">1st Year</option>
+            <option value="2">2nd Year</option>
+            <option value="3">3rd Year</option>
+            <option value="4">4th Year</option>
+          </select>
+          <small class="auth-error" id="signupYearError"></small>
+        </div>
+
+        <!-- Password (NO EYE ICON) -->
+        <div class="auth-row">
+          <label for="signupPassword" class="auth-label">Password</label>
+          <input
+            id="signupPassword"
+            type="password"
+            class="auth-input"
+            placeholder="Create a strong password"
+            autocomplete="new-password"
+            required
+          />
+          <small class="auth-error" id="signupPasswordError"></small>
+          <small class="auth-hint">
+            Password must be at least 8 characters and include uppercase,
+            lowercase, number, and special character.
+          </small>
+        </div>
+
+        <!-- Submit -->
+        <button type="submit" class="cta-button auth-submit">
+          <span>Create Account</span>
+        </button>
+
+        <p class="auth-switch">
+          Already have an account?
+          <a href="/signin">Sign in</a>
+        </p>
+      </form>
+    </div>
+  </main>
+  <script>
+    const signupForm = document.getElementById("signupForm");
+  
+    const signupUsername = document.getElementById("signupUsername");
+    const signupEmail = document.getElementById("signupEmail");
+    const signupPNR = document.getElementById("signupPNR");
+    const signupYear = document.getElementById("signupYear");
+    const signupPassword = document.getElementById("signupPassword");
+  
+    const signupUsernameError = document.getElementById("signupUsernameError");
+    const signupEmailError = document.getElementById("signupEmailError");
+    const signupPNRError = document.getElementById("signupPNRError");
+    const signupYearError = document.getElementById("signupYearError");
+    const signupPasswordError = document.getElementById("signupPasswordError");
+  
+    // Regex only (no extra logic)
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const pnrRegex = /^\d{10}$/;
+    const passwordRegex =
+      /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&^#()_+\-=\[\]{};':"\\|,.<>\/?]).{8,}$/;
+  
+    signupForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+  
+      // Clear errors
+      signupUsernameError.textContent = "";
+      signupEmailError.textContent = "";
+      signupPNRError.textContent = "";
+      signupYearError.textContent = "";
+      signupPasswordError.textContent = "";
+  
+      let hasError = false;
+  
+      // Username
+      if (signupUsername.value.trim().length < 3) {
+        signupUsernameError.textContent =
+          "Username must be at least 3 characters.";
+        hasError = true;
+      }
+  
+      // Email
+      if (!emailRegex.test(signupEmail.value.trim())) {
+        signupEmailError.textContent = "Enter a valid email address.";
+        hasError = true;
+      }
+  
+      // PNR
+      if (!pnrRegex.test(signupPNR.value.trim())) {
+        signupPNRError.textContent = "PNR must be exactly 10 digits.";
+        hasError = true;
+      }
+  
+      // Year
+      if (!signupYear.value) {
+        signupYearError.textContent = "Please select your year.";
+        hasError = true;
+      }
+  
+      // Password
+      if (!passwordRegex.test(signupPassword.value)) {
+        signupPasswordError.textContent =
+          "Password must be 8+ chars with upper, lower, number & symbol.";
+        hasError = true;
+      }
+  
+      if (hasError) return;
+  
+      try {
+        const response = await fetch("/signup", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            pnr: signupPNR.value.trim(),
+            username: signupUsername.value.trim(),
+            email: signupEmail.value.trim(),
+            year: Number(signupYear.value),
+            password: signupPassword.value,
+          }),
+        });
+  
+        const data = await response.json();
+  
+        if (data.success) {
+          window.location.href = data.redirect || "/signin";
+        } else {
+          // Show backend error cleanly
+          if (data.message?.includes("PNR")) {
+            signupPNRError.textContent = data.message;
+          } else if (data.message?.includes("Email")) {
+            signupEmailError.textContent = data.message;
+          } else if (data.message?.includes("Username")) {
+            signupUsernameError.textContent = data.message;
+          } else {
+            signupPasswordError.textContent =
+              data.message || "Signup failed.";
+          }
+        }
+      } catch (err) {
+        signupPasswordError.textContent =
+          "Something went wrong. Please try again.";
+      }
+    });
+  </script>
+  
+</body>
+</html>

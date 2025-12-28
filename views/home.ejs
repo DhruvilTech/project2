@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Code Vimarsh - Coding Club</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/stylesheet/style.css">
+
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <img src="/imager/logo.webp" alt="Code Vimarsh Logo" class="logo-img">
+            </a>
+            <h1></h1>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <% if (isLoggedIn) { %>
+                    <li><a href="/events" class="nav-link">Events</a></li>
+                    <li><a href="/resources" class="nav-link">Resources</a></li>
+                    <li><a href="/team" class="nav-link">Team</a></li>
+                    <li><a href="/profile" class="nav-link">Profile</a></li>
+                <% } else { %>
+                    <li><a href="/signin" class="nav-link">Events</a></li>
+                    <li><a href="/signin" class="nav-link">Team</a></li>
+                    <li><a href="/signin" class="nav-link">Resources</a></li>
+                <% } %>
+            </ul>
+            <% if (isLoggedIn) { %>
+                <a href="/logout" class="login-btn" id="logoutBtn">Logout</a>
+            <% } else { %>
+                <a href="/signin" class="login-btn">Login</a>
+            <% } %>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        
+        <div class="hero-content">
+            <div class="hero-badge">✨ Welcome to Our Community</div>
+            <h1>
+                Code. <span class="highlight">Learn.</span> Innovate.
+            </h1>
+            <p class="hero-subtitle">
+                Join Code Vimarsh @ MSU (The Maharaja Sayajirao University of Baroda) — where passionate developers come together to learn, build, and innovate. More than just a coding club, we are a thriving community that collaborates, supports one another, and grows together while creating solutions that truly matter.
+            </p>
+            <a href="#about" class="cta-button">About Us</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about fade-in" id="about">
+        <div class="section-header">
+            <div class="section-label">What We Do</div>
+            <h2 class="section-title">Building the Future, One Line at a Time</h2>
+            <p class="section-subtitle">
+                Empowering developers through hands-on learning, collaboration, and real-world projects
+            </p>
+        </div>
+        
+        <p class="about-intro">
+            At Code Vimarsh, we focus on DSA and Web Development, helping students build strong problem-solving skills and real-world development experience through hands-on learning and collaboration. Whether you're a beginner or an advanced learner, there's a place for everyone to grow and succeed.
+        </p>
+        
+        <div class="cards-container">
+            <div class="card fade-in">
+                <div class="card-icon">🎓</div>
+                <h3>Workshops</h3>
+                <p>
+                    Learn from the best. Our workshops cover everything from web development 
+                    to machine learning, taught by industry professionals and experienced peers. 
+                    Hands-on, practical, and always relevant.
+                </p>
+            </div>
+            
+            <div class="card fade-in" style="transition-delay: 0.1s;">
+                <div class="card-icon">🚀</div>
+                <h3>Hackathons</h3>
+                <p>
+                    Turn ideas into reality. Our hackathons are intense, fun, and incredibly 
+                    rewarding. Build something cool, meet amazing people, and maybe even win 
+                    some prizes along the way.
+                </p>
+            </div>
+            
+            <div class="card fade-in" style="transition-delay: 0.2s;">
+                <div class="card-icon">⚡</div>
+                <h3>Competitive Coding</h3>
+                <p>
+                    Sharpen your skills. Join our coding challenges and competitions to improve 
+                    your problem-solving abilities. Practice makes perfect, and we're here to 
+                    help you get there.
+                </p>
+            </div>
+        </div>
+    
+    </section>
+         <!-- Footer -->
+    <footer class="footer" id="contact">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <div class="footer-logos">
+                    <img src="/imager/logo.webp" alt="Code Vimarsh Logo" class="footer-logo">
+                    <img src="/imager/images.png" alt="MSU Logo" class="footer-logo">
+                </div>
+                <div class="footer-title">Code Vimarsh • MSU</div>
+                <p class="footer-text">
+                    A student-driven coding community at MSU where developers learn, build, and create impactful solutions together. We focus on DSA, Web Development, and real-world projects.
+                </p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="/events">Events</a></li>
+                    <li><a href="/team">Team</a></li>
+                    <li><a href="/resources">Resources</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Focus Areas</h4>
+                <ul class="footer-links">
+                    <li><a href="#about">Data Structures & Algorithms</a></li>
+                    <li><a href="#about">Web Development</a></li>
+                    <li><a href="#about">Peer Collaboration</a></li>
+                    <li><a href="#about">Industry Projects</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Connect with Us</h4>
+                <ul class="footer-link">
+                    <li><a href="https://www.instagram.com/code_vimarsh/#" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i></a></li>
+                    <li><a href="https://github.com/code-vimarsh" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i></a></li>
+                    <li><a href="https://www.linkedin.com/company/code-vimarsh/" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin"></i></a></li>
+                    <li><a href="https://chat.whatsapp.com/L7IN0PRX9Q61UQYQfzhEpX" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i></a></li>
+                    <li><a href="https://mail.google.com/mail/?view=cm&fs=1&to=codingclub-cse@msubaroda.ac.in&su=Contact%20Coding%20Club&body=Hello%20Team,%0A%0A" target="_blank" rel="noopener" aria-label="Email"><i class="fa-solid fa-envelope"></i></a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2025 Code Vimarsh. Powered by students of MSU.
+        </div>
+    </footer>
+
+    <script>
+        // ===== NAVBAR SCROLL EFFECT =====
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // ===== HAMBURGER MENU TOGGLE =====
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('navMenu');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        // Close menu when clicking on a link
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // ===== SMOOTH SCROLLING =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // ===== INTERSECTION OBSERVER FOR FADE-IN =====
+        const observerOptions = {
+            threshold: 0.2,
+            rootMargin: '0px 0px -30px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in, .card').forEach(el => {
+            observer.observe(el);
+        });
+
+        // ===== LOGOUT FUNCTIONALITY =====
+        const logoutBtn = document.getElementById('logoutBtn');
+        if (logoutBtn) {
+            logoutBtn.addEventListener('click', async (e) => {
+                e.preventDefault();
+                try {
+                    const response = await fetch('/logout', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                    });
+                    const data = await response.json();
+                    if (data.success) {
+                        window.location.href = '/';
+                    }
+                } catch (error) {
+                    console.error('Logout error:', error);
+                    // Fallback to GET logout if POST fails
+                    window.location.href = '/logout';
+                }
+            });
+        }
+    </script>
+</body>
+</html>

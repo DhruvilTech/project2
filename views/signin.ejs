@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In • Code Vimarsh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/stylesheet/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="/" class="logo">
+        <img src="/imager/logo.webp" alt="Code Vimarsh Logo" class="logo-img" />
+      </a>
+      <ul class="nav-menu">
+        <li><a href="/" class="nav-link">Home</a></li>
+      </ul>
+      <a href="/signup" class="login-btn">Sign Up</a>
+    </div>
+  </nav>
+  <br>
+  <main class="auth-page">
+    <div class="auth-card">
+      <header class="auth-header">
+        <h1>Sign In</h1>
+        <p>Welcome back! Sign in to continue your journey with Code Vimarsh.</p>
+      </header>
+
+      <form id="signinForm" class="auth-form" novalidate>
+        
+
+        
+        <div class="auth-row">
+          <label for="signinPnr" class="auth-label">PNR</label>
+          <input
+            id="signinPnr"
+            type="text"
+            class="auth-input"
+            placeholder="Your 10-digit PNR"
+            required
+          />
+          <small class="auth-error" id="signinPnrError"></small>
+        </div>
+
+        <div class="auth-row">
+          <label for="signinPassword" class="auth-label">Password</label>
+          <input
+            id="signinPassword"
+            type="password"
+            class="auth-input"
+            placeholder="Your password"
+            required
+          />
+          <small class="auth-error" id="signinPasswordError"></small>
+        </div>
+
+        <button type="submit" class="cta-button auth-submit">
+          <span>Sign In</span>
+        </button>
+
+        <p class="auth-switch">
+          Don't have an account?
+          <a href="/signup">Create one</a>
+        </p>
+        <p class="auth-switch">
+          Forgot password?
+          <a 
+            href="https://mail.google.com/mail/?view=cm&fs=1&to=codingclub-cse@msubaroda.ac.in&su=Forgot+Password+Request&body=Hello+Admin,%0A%0AI+forgot+my+password.%0AEmail:%0AUsername:%0A%0APlease+reset+my+password.%0A%0AThank+you."
+            target="_blank"
+          >
+            Send email
+          </a>
+        </p>
+        
+        
+      
+        <div style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border-color); text-align: center;">
+          <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 0.75rem;">
+            Admin Access?
+          </p>
+          <a href="/admin/signin" style="display: inline-flex; align-items: center; gap: 0.5rem; color: var(--accent-cyan); text-decoration: none; font-weight: 500; transition: color 0.3s ease;">
+            <i class="fa-solid fa-user-shield"></i>
+            <span>Admin Sign In</span>
+          </a>
+        </div>
+
+      </form>
+    </div>
+  </main>
+
+  <script>
+    const signinForm = document.getElementById("signinForm");
+    const signinPnr = document.getElementById("signinPnr");
+    const signinPassword = document.getElementById("signinPassword");
+  
+    const signinPnrError = document.getElementById("signinPnrError");
+    const signinPasswordError = document.getElementById("signinPasswordError");
+  
+    // Regex (only what is needed)
+    const pnrRegex = /^\d{10}$/;
+  
+    signinForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+  
+      // Clear previous errors
+      signinPnrError.textContent = "";
+      signinPasswordError.textContent = "";
+  
+      let hasError = false;
+  
+      // PNR validation
+      if (!pnrRegex.test(signinPnr.value.trim())) {
+        signinPnrError.textContent = "PNR must be exactly 10 digits.";
+        hasError = true;
+      }
+  
+      // Password validation (required only)
+      if (!signinPassword.value.trim()) {
+        signinPasswordError.textContent = "Password is required.";
+        hasError = true;
+      }
+  
+      if (hasError) return;
+  
+      try {
+        const response = await fetch("/signin", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            pnr: signinPnr.value.trim(),
+            password: signinPassword.value,
+          }),
+        });
+  
+        const data = await response.json();
+  
+        if (data.success) {
+          window.location.href = "/";
+        } else {
+          signinPasswordError.textContent =
+            data.message || "Invalid PNR or password.";
+        }
+      } catch (err) {
+        signinPasswordError.textContent =
+          "Something went wrong. Please try again.";
+      }
+    });
+  </script>
+  
+  
+</body>
+</html>
+
+

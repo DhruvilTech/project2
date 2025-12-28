@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Sign In - Code Vimarsh</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/stylesheet/style.css">
+</head>
+<body>
+    <div class="auth-page">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h1>Admin Sign In</h1>
+                <p>Access the Code Vimarsh Admin Panel</p>
+            </div>
+
+            <% if (error) { %>
+                <div style="background: rgba(239, 68, 68, 0.1); border: 1px solid #ef4444; color: #ef4444; padding: 1rem; border-radius: 12px; margin-bottom: 1.5rem;">
+                    <i class="fa-solid fa-circle-exclamation"></i> <%= error %>
+                </div>
+            <% } %>
+
+            <% if (typeof success !== 'undefined' && success) { %>
+                <div style="background: rgba(34, 197, 94, 0.1); border: 1px solid #22c55e; color: #22c55e; padding: 1rem; border-radius: 12px; margin-bottom: 1.5rem;">
+                    <i class="fa-solid fa-circle-check"></i> <%= success %>
+                </div>
+            <% } %>
+
+            <form class="auth-form" method="POST" action="/admin/login">
+                <div class="auth-row">
+                    <label class="auth-label" for="email">Email</label>
+                    <input type="email" id="email" name="email" class="auth-input" placeholder="admin@codevimarsh.com" required>
+                </div>
+
+                <div class="auth-row">
+                    <label class="auth-label" for="password">Password</label>
+                    <input type="password" id="password" name="password" class="auth-input" placeholder="Enter your password" required>
+                </div>
+
+                <div class="auth-submit">
+                    <button type="submit" class="login-btn" style="width: 100%;">
+                        <i class="fa-solid fa-sign-in-alt"></i> Sign In
+                    </button>
+                </div>
+            </form>
+
+           
+
+            <div class="auth-switch" style="margin-top: 0.5rem;">
+                <a href="/">← Back to Home</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+
